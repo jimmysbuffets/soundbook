@@ -9,29 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Soundbook">
 <title>Soundbook</title>
-<link rel="manifest" id="pwa-manifest">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADP0lEQVR42u3dT0ojTRzH4WrJRQQXAcFFVt7AE3gD1x7GdW7gCbyBq14IQhaCR4krxUWCMX86VfV9HhiYxTuQ7vf36arSHmcopawLhLpwCxAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgAI7rYz53E34Zin8hJnLor1YrN6aUMnMLRJEcgy0Q0dsiAeAQDKmrgACIjkAAoXwVSAAi2BBB2iogAKwA5O6b01cB3wk+0tDXvKfe5fNuG/rezwpWgCMO2fevng7Fva8GArAtinnaCwBnAgFYBVyPAAyNrZAADI2tkAAMTTQBEB20ACYamp7OAz1FIIAJB6mXCFq+FgFMNDC7vmrQYgRWACK3D71FLQARHKz1axGACKKDFgDRBODJGX0tfjIcJwnCCkDEKtD6O1ACqCSCFkPo4QVAW6AzDc6mgf+Yzw8aKj8FWgDNR3DowPeyxbIFciZAAILwZBdAzNDvuqUx/ALo+sm/bcANvgBAAImrgKf/afgyaAMH4WMPv+8NWAGaGX6sAJOz3RCAwbfKCMDgIwDD78nvEEzLw2v4BdD803+fId7084mwBWr+b2H99fkNvRUgckvkiW8FiDlgGnQrAAggZf+PAKrcOtiKCMDeHwEYfgQQMryGvx9DKWWdevH/PRAbfAFERmDwBQDOANAbr0Kc0ePD/c/vn5bPbogVAKwATXt7fdn5v10ul3v9uZvbOzdaAHUNc82fSzACqHqga7zulGhmhpnkVWZmoEkOxleBiCYABAACAAGAAEAAkKCZb4SN49jsTV4sFq7ZCgBWgO6fKK7ZGQAEAAIAAYAAQAAgABAA1MGrEBPwKoQVAKwACU8U1+wMAAIAAYAAQAAgABAACADq4FWICXgVwgoAVoCEJ4prdgYAAYAAQAAgABAACAAEAAIAAYAAQAAgAJjUUEpZ1/BBFteX/m8EGd8/rQAgABAAhJ8BwAoAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAGAAEAAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAKAFX+5uEyFj/VWaAAAAAElFTkSuQmCC">
-<script>
-const _manifest = {
-  name: "Soundbook",
-  short_name: "Soundbook",
-  description: "Musician voice memo organizer",
-  start_url: ".",
-  display: "standalone",
-  background_color: "#000000",
-  theme_color: "#0f0f0f",
-  orientation: "any",
-  icons: [
-    { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADP0lEQVR42u3dT0ojTRzH4WrJRQQXAcFFVt7AE3gD1x7GdW7gCbyBq14IQhaCR4krxUWCMX86VfV9HhiYxTuQ7vf36arSHmcopawLhLpwCxAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgAI7rYz53E34Zin8hJnLor1YrN6aUMnMLRJEcgy0Q0dsiAeAQDKmrgACIjkAAoXwVSAAi2BBB2iogAKwA5O6b01cB3wk+0tDXvKfe5fNuG/rezwpWgCMO2fevng7Fva8GArAtinnaCwBnAgFYBVyPAAyNrZAADI2tkAAMTTQBEB20ACYamp7OAz1FIIAJB6mXCFq+FgFMNDC7vmrQYgRWACK3D71FLQARHKz1axGACKKDFgDRBODJGX0tfjIcJwnCCkDEKtD6O1ACqCSCFkPo4QVAW6AzDc6mgf+Yzw8aKj8FWgDNR3DowPeyxbIFciZAAILwZBdAzNDvuqUx/ALo+sm/bcANvgBAAImrgKf/afgyaAMH4WMPv+8NWAGaGX6sAJOz3RCAwbfKCMDgIwDD78nvEEzLw2v4BdD803+fId7084mwBWr+b2H99fkNvRUgckvkiW8FiDlgGnQrAAggZf+PAKrcOtiKCMDeHwEYfgQQMryGvx9DKWWdevH/PRAbfAFERmDwBQDOANAbr0Kc0ePD/c/vn5bPbogVAKwATXt7fdn5v10ul3v9uZvbOzdaAHUNc82fSzACqHqga7zulGhmhpnkVWZmoEkOxleBiCYABAACAAGAAEAAkKCZb4SN49jsTV4sFq7ZCgBWgO6fKK7ZGQAEAAIAAYAAQAAgABAA1MGrEBPwKoQVAKwACU8U1+wMAAIAAYAAQAAgABAACADq4FWICXgVwgoAVoCEJ4prdgYAAYAAQAAgABAACAAEAAIAAYAAQAAgAJjUUEpZ1/BBFteX/m8EGd8/rQAgABAAhJ8BwAoAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAGAAEAAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAKAFX+5uEyFj/VWaAAAAAElFTkSuQmCC", sizes: "192x192", type: "image/png", purpose: "any maskable" },
-    { src: "data:image/png;base64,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", sizes: "512x512", type: "image/png", purpose: "any maskable" }
-  ]
-};
-const _blob = new Blob([JSON.stringify(_manifest)], {type:'application/manifest+json'});
-document.getElementById('pwa-manifest').href = URL.createObjectURL(_blob);
-</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root {
   --bg: #0f0f0f;
@@ -538,6 +520,14 @@ select.finput { appearance: none; }
 .track-row.expanded .track-audio { display: block; }
 .track-audio audio { width: 100%; min-height: 54px; display: block; }
 
+.set-row { display:flex; align-items:center; justify-content:space-between; padding:14px 4px; border-bottom:0.5px solid var(--border); font-size:15px; cursor:pointer; }
+.set-row:active { background: var(--bg3); }
+.set-n { font-size:12px; color:var(--text3); font-family:var(--mono); }
+.set-lbl { display:block; font-size:13px; font-weight:600; margin:12px 0 4px; }
+.set-lbl span { font-weight:400; color:var(--text3); font-size:12px; margin-left:6px; }
+#setupOverlay textarea.finput { height: 84px; }
+#backup-note { margin:6px 16px 0; padding:8px 12px; border-radius:10px; font-size:12px; color:var(--text2); background:var(--bg3); cursor:pointer; }
+#backup-note.warn { color:#111; background:#ffb84d; font-weight:600; }
 </style>
 </head>
 <body>
@@ -546,15 +536,18 @@ select.finput { appearance: none; }
   <div id="topbar">
     <span class="app-title">sound<span>book</span></span>
     <div class="topbar-actions">
-      <button id="export-all-btn" onclick="exportAll()" aria-label="Export everything">
+      <button id="export-all-btn" onclick="exportAll()" aria-label="Back up everything">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-        Export all
+        Backup
       </button>
-      <button onclick="wipeAllData()" style="display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;background:transparent;border:0.5px solid var(--border);color:var(--text3);font-size:12px;font-family:var(--font);cursor:pointer;">
-        🗑 Wipe
+      <button onclick="openSettings()" aria-label="Settings" style="display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;background:transparent;border:0.5px solid var(--border);color:var(--text2);font-size:12px;font-family:var(--font);cursor:pointer;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h0a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h0a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v0a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
       </button>
     </div>
   </div>
+
+  <div id="backup-note" onclick="exportAll()" style="display:none"></div>
 
   <div id="search-bar">
     <input id="search-input" class="finput" placeholder="Search songs, tracks, notes…" oninput="renderSongs(this.value)" />
@@ -739,6 +732,49 @@ select.finput { appearance: none; }
   </div>
 </div>
 
+<!-- Settings sheet -->
+<div class="sheet-overlay" id="settingsOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title"><span>Settings</span>
+      <button class="close-btn" onclick="closeSettings()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div style="font-size:11px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin:4px 0 6px">Your tags</div>
+    <div class="set-row" onclick="closeSettings();openManage('project')"><span>Projects</span><span id="setCountProject" class="set-n"></span></div>
+    <div class="set-row" onclick="closeSettings();openManage('category')"><span>Categories</span><span id="setCountCategory" class="set-n"></span></div>
+    <div class="set-row" onclick="closeSettings();openManage('type')"><span>Track types</span><span id="setCountType" class="set-n"></span></div>
+    <div style="font-size:11px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px">Backup</div>
+    <div class="set-row" onclick="closeSettings();exportAll()"><span>Back up everything</span><span class="set-n">share sheet</span></div>
+    <div class="set-row" onclick="toggleAutoCopy()"><span>Also save each recording to Downloads</span><span class="set-n" id="setAutoCopy">off</span></div>
+    <div class="set-row" onclick="document.getElementById('importInput').click()"><span>Import audio or video files</span><span class="set-n">pick files</span></div>
+    <div class="set-row" onclick="document.getElementById('restoreInput').click()"><span>Restore from a backup</span><span class="set-n">pick files</span></div>
+    <div class="set-row" id="installRow" style="display:none" onclick="doInstall()"><span>Install Soundbook on this phone</span><span class="set-n"></span></div>
+    <div style="font-size:11px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px">Danger zone</div>
+    <div class="set-row" style="color:#ff6b6b" onclick="closeSettings();wipeAllData()"><span>Delete all songs and recordings</span><span class="set-n"></span></div>
+    <input type="file" id="importInput" multiple accept="audio/*,video/*,.wav,.mp3,.m4a,.webm,.ogg,.aac,.flac,.mp4" style="display:none" onchange="importFiles(this.files);this.value=''">
+    <input type="file" id="restoreInput" multiple style="display:none" onchange="restoreFromFiles(this.files);this.value=''">
+  </div>
+</div>
+
+<!-- First-run setup sheet -->
+<div class="sheet-overlay" id="setupOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title"><span>Welcome to Soundbook</span></div>
+    <p style="font-size:13px;color:var(--text2);line-height:1.5;margin:0 0 12px">Set up the lists you will tag your recordings with. One per line (or separated by commas). You can change these any time in Settings.</p>
+    <label class="set-lbl">Projects <span>bands, albums, clients, anything you work on</span></label>
+    <textarea id="setupProjects" class="finput" placeholder="My Band&#10;Solo stuff&#10;Side project"></textarea>
+    <label class="set-lbl">Categories <span>what kind of thing is this song</span></label>
+    <textarea id="setupCategories" class="finput" placeholder="Song idea&#10;Finished song&#10;Practice"></textarea>
+    <label class="set-lbl">Track types <span>what kind of recording is this take</span></label>
+    <textarea id="setupTypes" class="finput" placeholder="Melody&#10;Riff&#10;Rhythm&#10;Vocals"></textarea>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="save-btn" onclick="finishSetup(true)" style="background:transparent;border:1.5px solid var(--border2);color:var(--text2);flex:1">Use examples</button>
+      <button class="save-btn" onclick="finishSetup(false)" style="flex:2">Save and start</button>
+    </div>
+  </div>
+</div>
+
 <!-- Manage tags sheet -->
 <div class="sheet-overlay" id="manageOverlay">
   <div class="sheet">
@@ -878,9 +914,12 @@ function dbDelete(store, key) {
 }
 
 // ── State ──
-let projectTags  = ['Blur-Grass','Red Skies','Fine Ground','Other'];
-let categoryTags = ['Composition','Band Song','Practice Idea'];
-let typeTags     = ['Melody','Break','Demo','Rhythm'];
+let projectTags  = [];
+let categoryTags = [];
+let typeTags     = [];
+let hadStoredSetup = false;
+let autoCopy = null;      // null = not asked yet, true/false = your choice (copy each new recording to Downloads)
+let lastBackup = null;    // ISO time of the last finished backup   // true once this phone has tags saved (or setup was done)
 let songs = [];
 let activeProject = 'all', activeCategory = 'all', activeType = 'all';
 let editingSongId = null, addingTrackToId = null;
@@ -911,6 +950,10 @@ async function loadData() {
   const pt = await dbGet('settings', 'projectTags');
   const ct = await dbGet('settings', 'categoryTags');
   const tt = await dbGet('settings', 'typeTags');
+  const ob = await dbGet('settings', 'onboarded');
+  const ac = await dbGet('settings', 'autoCopy'); autoCopy = ac ? ac.value === '1' : null;
+  const lb = await dbGet('settings', 'lastBackup'); lastBackup = lb ? lb.value : null;
+  hadStoredSetup = !!(pt || ct || tt || ob || s);
   if (s)  songs        = JSON.parse(s.value);
   if (pt) projectTags  = JSON.parse(pt.value);
   if (ct) categoryTags = JSON.parse(ct.value);
@@ -1304,10 +1347,34 @@ async function saveMemo() {
     alert('Could not save — your phone is probably out of storage.\n\nThe save sheet is still open. Free up space, then tap Save again.');
     return;
   }
+  const copyBlob = pendingWavBlob;
   pendingWavBlob = null;
   closeSheet('save');
   renderAll();
   toast('Saved ✓');
+  if (copyBlob) keepPhoneCopy(copyBlob, newTrack, isVideo);
+}
+
+async function keepPhoneCopy(blob, track, isVideo) {
+  try {
+    if (autoCopy === null) {   // default: ON, so recordings are never only inside the app
+      autoCopy = true;
+      await dbPut('settings', { key: 'autoCopy', value: '1' });
+      toast('A copy of every recording is also saved to Downloads (Settings to change)');
+    }
+    if (!autoCopy) return;
+    const song = songs.find(s => s.tracks.some(t => t.id === track.id));
+    const clean = s => String(s || '').replace(/[\\/:*?"<>|\r\n]+/g, '_').trim().slice(0, 60) || 'Untitled';
+    const name = 'Soundbook - ' + clean(song && song.title) + ' - ' + clean(track.name) + '.' + (isVideo ? 'webm' : 'wav');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } catch (e) { console.warn('phone copy failed', e); }
+}
+async function toggleAutoCopy() {
+  autoCopy = (autoCopy === false);
+  await dbPut('settings', { key: 'autoCopy', value: autoCopy ? '1' : '0' });
+  document.getElementById('setAutoCopy').textContent = autoCopy !== false ? 'on' : 'off';
 }
 
 function fmtDate(d) {
@@ -1581,6 +1648,96 @@ async function mp3Encode(pcm, srcRate, kbps, onProgress) {
   return mp3;
 }
 
+// ── M4A (AAC in MP4) packaging for sharing ──
+// frames: array of Uint8Array (raw AAC access units), asc: AudioSpecificConfig bytes
+function muxM4a(frames, sampleRate, channels, asc) {
+  const u32 = n => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+  const u16 = n => [(n >>> 8) & 255, n & 255];
+  const str = s => Array.from(s, c => c.charCodeAt(0));
+  const box = (type, ...parts) => {
+    let len = 8; for (const p of parts) len += p.length;
+    const o = new Uint8Array(len); o.set(u32(len), 0); o.set(str(type), 4);
+    let p0 = 8; for (const p of parts) { o.set(p, p0); p0 += p.length; }
+    return o;
+  };
+  const full = (type, ver, flags, ...parts) => box(type, new Uint8Array([ver, (flags >> 16) & 255, (flags >> 8) & 255, flags & 255]), ...parts);
+  const A = a => new Uint8Array(a);
+  const n = frames.length, dur = n * 1024;
+  let mdatSize = 0; for (const f of frames) mdatSize += f.length;
+  const ftyp = box('ftyp', A([...str('M4A '), ...u32(0), ...str('M4A '), ...str('mp42'), ...str('isom')]));
+  const durMs = Math.round(dur / sampleRate * 1000);
+  const mvhd = full('mvhd', 0, 0, A([...u32(0), ...u32(0), ...u32(1000), ...u32(durMs), ...u32(0x00010000), ...u16(0x0100), ...u16(0),
+    ...u32(0), ...u32(0), ...u32(0x00010000), ...u32(0), ...u32(0), ...u32(0), ...u32(0x00010000), ...u32(0), ...u32(0), ...u32(0), ...u32(0x40000000),
+    ...new Array(24).fill(0), ...u32(2)]));
+  const tkhd = full('tkhd', 0, 3, A([...u32(0), ...u32(0), ...u32(1), ...u32(0), ...u32(durMs), ...u32(0), ...u32(0), ...u16(0), ...u16(0), ...u16(0x0100), ...u16(0),
+    ...u32(0x00010000), ...u32(0), ...u32(0), ...u32(0), ...u32(0x00010000), ...u32(0), ...u32(0), ...u32(0), ...u32(0x40000000), ...u32(0), ...u32(0)]));
+  const mdhd = full('mdhd', 0, 0, A([...u32(0), ...u32(0), ...u32(sampleRate), ...u32(dur), ...u16(0x55c4), ...u16(0)]));
+  const hdlr = full('hdlr', 0, 0, A([...u32(0), ...str('soun'), ...u32(0), ...u32(0), ...u32(0), ...str('SoundHandler'), 0]));
+  const smhd = full('smhd', 0, 0, A([...u16(0), ...u16(0)]));
+  const dinf = box('dinf', full('dref', 0, 0, A(u32(1)), full('url ', 0, 1)));
+  // esds: ES_Descriptor -> DecoderConfigDescriptor -> DecoderSpecificInfo(asc), SLConfig
+  const dsi = [0x05, asc.length, ...asc];
+  const dcd = [0x04, 13 + dsi.length, 0x40, 0x15, 0, 0, 0, ...u32(128000), ...u32(128000), ...dsi];
+  const esd = [0x03, 3 + dcd.length + 3, 0, 1, 0, ...dcd, 0x06, 1, 0x02];
+  const esds = full('esds', 0, 0, A(esd));
+  const mp4a = box('mp4a', A([0, 0, 0, 0, 0, 0, ...u16(1), ...u32(0), ...u32(0), ...u16(channels), ...u16(16), ...u16(0), ...u16(0), ...u16(sampleRate), ...u16(0)]), esds);
+  const stsd = full('stsd', 0, 0, A(u32(1)), mp4a);
+  const stts = full('stts', 0, 0, A([...u32(1), ...u32(n), ...u32(1024)]));
+  const stsc = full('stsc', 0, 0, A([...u32(1), ...u32(1), ...u32(n), ...u32(1)]));
+  const szs = new Uint8Array(8 + 4 * n); szs.set(u32(0), 0); szs.set(u32(n), 4);
+  frames.forEach((f, i) => szs.set(u32(f.length), 8 + 4 * i));
+  const stsz = full('stsz', 0, 0, szs);
+  const build = off => {
+    const stco = full('stco', 0, 0, A([...u32(1), ...u32(off)]));
+    const stbl = box('stbl', stsd, stts, stsc, stsz, stco);
+    const minf = box('minf', smhd, dinf, stbl);
+    const mdia = box('mdia', mdhd, hdlr, minf);
+    return box('moov', mvhd, box('trak', tkhd, mdia));
+  };
+  const moov = build(0);
+  const moov2 = build(ftyp.length + moov.length + 8);
+  const out = new Uint8Array(ftyp.length + moov2.length + 8 + mdatSize);
+  let o = 0; out.set(ftyp, o); o += ftyp.length; out.set(moov2, o); o += moov2.length;
+  out.set(u32(8 + mdatSize), o); out.set(str('mdat'), o + 4); o += 8;
+  for (const f of frames) { out.set(f, o); o += f.length; }
+  return out;
+}
+
+// Encode mono Float32 PCM to AAC with the phone's own encoder (WebCodecs). Returns M4A bytes, or null if unsupported.
+async function aacEncodeM4a(pcm, rate, onProgress) {
+  if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+  const cfg = { codec: 'mp4a.40.2', sampleRate: rate, numberOfChannels: 1, bitrate: 96000 };
+  let sup; try { sup = await AudioEncoder.isConfigSupported(cfg); } catch (e) { return null; }
+  if (!sup || !sup.supported) return null;
+  const frames = []; let asc = null, err = null;
+  const enc = new AudioEncoder({
+    output: (chunk, meta) => {
+      if (meta && meta.decoderConfig && meta.decoderConfig.description) asc = new Uint8Array(meta.decoderConfig.description.buffer || meta.decoderConfig.description);
+      const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); frames.push(b);
+    },
+    error: e => { err = e; }
+  });
+  enc.configure(cfg);
+  const step = 4096;
+  for (let i = 0; i < pcm.length; i += step) {
+    if (err) throw err;
+    const part = pcm.slice(i, Math.min(pcm.length, i + step));
+    const ad = new AudioData({ format: 'f32', sampleRate: rate, numberOfFrames: part.length, numberOfChannels: 1, timestamp: Math.round(i / rate * 1e6), data: part });
+    enc.encode(ad); ad.close();
+    if (enc.encodeQueueSize > 20) await new Promise(r => setTimeout(r, 0));
+    if ((i / step) % 40 === 0) { if (onProgress) onProgress(i / pcm.length); await new Promise(r => setTimeout(r, 0)); }
+  }
+  await enc.flush(); enc.close();
+  if (err) throw err;
+  if (!frames.length) return null;
+  if (!asc) {   // build AudioSpecificConfig ourselves (AAC-LC)
+    const idx = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000].indexOf(rate);
+    if (idx < 0) return null;
+    asc = new Uint8Array([(2 << 3) | (idx >> 1), ((idx & 1) << 7) | (1 << 3)]);
+  }
+  return muxM4a(frames, rate, 1, asc);
+}
+
 // ── MP3 copies for sharing ──
 // Recordings are stored as WAV and stay that way. When you share an audio track we make a
 // small MP3 copy in memory (so it texts fine and plays on iPhone). It is never saved.
@@ -1601,8 +1758,15 @@ async function getShareAudioFile(track, song) {
     try { decoded = await ctx.decodeAudioData(ab); } finally { ctx.close(); }
     const n = decoded.length, ch = decoded.numberOfChannels, pcm = new Float32Array(n);
     for (let c = 0; c < ch; c++) { const d = decoded.getChannelData(c); for (let i = 0; i < n; i++) pcm[i] += d[i] / ch; }
-    const mp3 = await mp3Encode(pcm, decoded.sampleRate, 128, p => toast('Preparing MP3… ' + Math.round(p * 100) + '%'));
-    file = new File([mp3], base + '.mp3', { type: 'audio/mpeg' });
+    let m4a = null;   // iPhones play M4A (AAC) in Messages best, so try that first
+    try { m4a = await aacEncodeM4a(pcm, decoded.sampleRate, p => toast('Preparing audio… ' + Math.round(p * 100) + '%')); }
+    catch (e) { console.warn('AAC failed, using MP3', e); m4a = null; }
+    if (m4a) {
+      file = new File([m4a], base + '.m4a', { type: 'audio/mp4' });
+    } else {
+      const mp3 = await mp3Encode(pcm, decoded.sampleRate, 128, p => toast('Preparing MP3… ' + Math.round(p * 100) + '%'));
+      file = new File([mp3], base + '.mp3', { type: 'audio/mpeg' });
+    }
     mp3Cache.set(track.audioId, file);
   } catch (e) {
     console.error('MP3 conversion failed, sharing WAV instead', e);
@@ -1615,8 +1779,8 @@ async function getShareAudioFile(track, song) {
 // Chrome only lets share() run within a few seconds of a tap. Converting can take longer,
 // so if the share is refused we show a "Share" button that gives us a fresh tap.
 let pendingShare = null;
-function showShareReady(files, title, text) {
-  pendingShare = { files, title, text };
+function showShareReady(files, title, text, opts) {
+  pendingShare = { files, title, text, opts };
   let box = document.getElementById('shareReady');
   if (!box) {
     box = document.createElement('div');
@@ -1629,12 +1793,12 @@ function showShareReady(files, title, text) {
     document.getElementById('shareReadyX').onclick = () => { box.style.display = 'none'; pendingShare = null; };
     document.getElementById('shareReadyGo').onclick = async () => {
       const p = pendingShare; if (!p) return;
-      try { await navigator.share({ title: p.title, text: p.text, files: p.files }); box.style.display = 'none'; pendingShare = null; }
+      try { await navigator.share({ title: p.title, text: p.text || undefined, files: p.files }); box.style.display = 'none'; pendingShare = null; if (p.opts && p.opts.onDone) p.opts.onDone(); }
       catch (e) { if (e.name === 'AbortError') { box.style.display = 'none'; pendingShare = null; } else toast('Share failed: ' + e.message); }
     };
   }
   const total = files.reduce((n, f) => n + f.size, 0);
-  document.getElementById('shareReadyMsg').textContent = 'Ready to share (' + (total / 1048576).toFixed(1) + ' MB)';
+  document.getElementById('shareReadyMsg').textContent = ((opts && opts.label) || 'Ready to share') + ' (' + (total / 1048576).toFixed(1) + ' MB)';
   box.style.display = 'flex';
 }
 
@@ -1734,89 +1898,184 @@ async function shareSong(songId) {
   }
 }
 
+// ── Settings & first-run setup ──
+function openSettings() {
+  document.getElementById('setCountProject').textContent  = projectTags.length;
+  document.getElementById('setCountCategory').textContent = categoryTags.length;
+  document.getElementById('setCountType').textContent     = typeTags.length;
+  document.getElementById('installRow').style.display = installPrompt ? 'flex' : 'none';
+  document.getElementById('setAutoCopy').textContent = autoCopy !== false ? 'on' : 'off';
+  document.getElementById('settingsOverlay').classList.add('open');
+}
+function closeSettings() { document.getElementById('settingsOverlay').classList.remove('open'); }
+async function doInstall() {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  try { await installPrompt.userChoice; } catch (e) {}
+  installPrompt = null; closeSettings();
+}
+function openSetup() { document.getElementById('setupOverlay').classList.add('open'); }
+function parseTagList(text) {
+  const out = [];
+  for (const t of String(text || '').split(/[\n,;]+/)) { const v = t.trim().slice(0, 40); if (v && !out.some(x => x.toLowerCase() === v.toLowerCase())) out.push(v); }
+  return out;
+}
+async function finishSetup(useExamples) {
+  const p = parseTagList(document.getElementById('setupProjects').value);
+  const c = parseTagList(document.getElementById('setupCategories').value);
+  const t = parseTagList(document.getElementById('setupTypes').value);
+  projectTags  = (!useExamples && p.length) ? p : ['My Band', 'Solo', 'Other'];
+  categoryTags = (!useExamples && c.length) ? c : ['Song idea', 'Finished song', 'Practice'];
+  typeTags     = (!useExamples && t.length) ? t : ['Melody', 'Riff', 'Rhythm', 'Vocals'];
+  try { await dbPut('settings', { key: 'onboarded', value: '1' }); await saveSongs(); } catch (e) { alert('Could not save your setup: ' + e.message); return; }
+  hadStoredSetup = true;
+  document.getElementById('setupOverlay').classList.remove('open');
+  renderAll();
+  toast('All set — tap the red button to record');
+}
+
+// ── Backup (share sheet) and restore ──
+// Chrome's share sheet will not send .zip files, so a backup is the audio/video files themselves
+// plus one small "soundbook-library.txt" that remembers songs, notes and tags for restoring.
 async function exportAll() {
-  if (!songs.length) { toast('Nothing to export yet'); return; }
-
-  const totalTracks = songs.reduce((n, s) => n + s.tracks.filter(t => t.audioId).length, 0);
-  toast(`Building zip — ${totalTracks} track${totalTracks!==1?'s':''}…`);
-
-  const zip = new JSZip();
-
-  // Notes file
-  let allMeta = '# Soundbook Export\n';
-  allMeta += `Exported: ${new Date().toLocaleString()}\n\n`;
-  for (const song of songs) {
-    allMeta += `## ${song.title}\n`;
-    allMeta += `Project: ${song.projectTags?.join(', ') || '—'}\n`;
-    allMeta += `Category: ${song.categoryTags?.join(', ') || '—'}\n`;
-    allMeta += `Notes: ${song.songNote || '(none)'}\n\n`;
-    for (const track of song.tracks) {
-      allMeta += `  • ${track.name} (${track.dur}) — ${track.date}\n`;
-      if (track.note) allMeta += `    Notes: ${track.note}\n`;
-    }
-    allMeta += '\n';
+  if (!songs.length) { toast('Nothing to back up yet'); return; }
+  const clean = s => String(s || '').replace(/[\\/:*?"<>|\r\n]+/g, '_').trim().slice(0, 60) || 'Untitled';
+  const used = new Set(), nameFor = {}, media = [];
+  let n = 0; const total = songs.reduce((k, s) => k + s.tracks.filter(t => t.audioId).length, 0);
+  for (const song of songs) for (const track of song.tracks) {
+    if (!track.audioId) continue;
+    const rec = await dbGet('audio', track.audioId);
+    if (!rec) continue;
+    const ext = track.fileExt || (track.isVideo ? 'webm' : 'wav');
+    const base = clean(song.title) + ' - ' + clean(track.name);
+    let name = base + '.' + ext, k = 2;
+    while (used.has(name.toLowerCase())) name = base + ' (' + (k++) + ').' + ext;
+    used.add(name.toLowerCase());
+    nameFor[track.audioId] = name;
+    media.push(new File([rec.blob], name, { type: rec.blob.type || (track.isVideo ? 'video/webm' : 'audio/wav') }));
+    toast('Gathering ' + (++n) + '/' + total + '…');
   }
-  zip.file('soundbook_notes.txt', allMeta);
-
-  // Media files in per-song folders
-  let done = 0;
-  for (const song of songs) {
-    const folderName = song.title.replace(/[^a-z0-9 ]/gi, '_').trim() || 'Untitled';
-    const folder = zip.folder(folderName);
-    for (const track of song.tracks) {
-      if (!track.audioId) continue;
-      const rec = await dbGet('audio', track.audioId);
-      if (!rec) continue;
-      const ext = track.isVideo ? 'webm' : 'wav';
-      const fname = track.name.replace(/[^a-z0-9 ]/gi, '_').trim() + '.' + ext;
-      folder.file(fname, rec.blob);
-      done++;
-      toast(`Adding ${done}/${totalTracks}…`);
-    }
+  const lib = { format: 'soundbook-library', version: 1, exported: new Date().toISOString(), songs, projectTags, categoryTags, typeTags, files: nameFor };
+  const libFile = new File([JSON.stringify(lib, null, 1)], 'soundbook-library.txt', { type: 'text/plain' });
+  // groups of at most 25 files / ~150 MB so the share sheet stays happy
+  const batches = []; let cur = [libFile], size = 0;
+  for (const f of media) {
+    if (cur.length >= 25 || (size + f.size > 150 * 1048576 && cur.length)) { batches.push(cur); cur = []; size = 0; }
+    cur.push(f); size += f.size;
   }
+  batches.push(cur);
+  await runShareQueue(batches, 'Soundbook backup ' + new Date().toISOString().slice(0, 10));
+}
 
-  toast('Compressing…');
-  const zipBlob = await zip.generateAsync({
-    type: 'blob',
-    compression: 'DEFLATE',
-    compressionOptions: { level: 3 }
+async function markBackedUp() {
+  lastBackup = new Date().toISOString();
+  try { await dbPut('settings', { key: 'lastBackup', value: lastBackup }); } catch (e) {}
+  renderBackupNote();
+}
+async function runShareQueue(batches, title) {
+  const canShare = navigator.share && navigator.canShare && navigator.canShare({ files: batches[0] });
+  if (!canShare) { batches.forEach(downloadFiles); toast('Files saved'); markBackedUp(); return; }
+  let i = 0;
+  const step = () => {
+    if (i >= batches.length) { const b = document.getElementById('shareReady'); if (b) b.style.display = 'none'; toast('Backup finished ✓'); markBackedUp(); return; }
+    showShareReady(batches[i], title, '', { label: batches.length > 1 ? 'Part ' + (i + 1) + ' of ' + batches.length : 'Ready to share', onDone: () => { i++; step(); } });
+  };
+  try {
+    await navigator.share({ title, files: batches[0] });
+    i = 1; step();
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+    step();   // couldn't start straight away: show the Share bar for part 1
+  }
+}
+
+async function importFiles(fileList) {
+  const files = Array.from(fileList || []).filter(f => /^(audio|video)\//.test(f.type) || /\.(wav|mp3|m4a|aac|ogg|opus|flac|webm|mp4)$/i.test(f.name));
+  closeSettings();
+  if (!files.length) { alert('No audio or video files were picked.\n\nTo bring back a Soundbook backup, use "Restore from a backup" instead.'); return; }
+  toast('Importing ' + files.length + ' file' + (files.length > 1 ? 's' : '') + '…');
+  const durOf = f => new Promise(res => {
+    const el = document.createElement(/^video\//.test(f.type) ? 'video' : 'audio'); const u = URL.createObjectURL(f);
+    const done = v => { URL.revokeObjectURL(u); res(v); };
+    el.preload = 'metadata'; el.onloadedmetadata = () => done(isFinite(el.duration) ? el.duration : 0); el.onerror = () => done(0); el.src = u;
+    setTimeout(() => done(0), 8000);
   });
+  let n = 0, bad = 0;
+  try {
+    for (const f of files) {
+      const ext = (f.name.match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
+      const isVideo = /^video\//.test(f.type) || ext === 'mp4';
+      const base = f.name.replace(/\.[a-z0-9]+$/i, '');
+      let songTitle = base, trackName = 'Take 1';
+      const m = base.replace(/^Soundbook - /i, '').match(/^(.+?) - (.+)$/);
+      if (m) { songTitle = m[1].trim(); trackName = m[2].trim(); }
+      const secs = await durOf(f);
+      if (!secs && !isVideo) { bad++; }
+      const id = (isVideo ? 'vid_' : 'audio_') + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      await dbPut('audio', { id, blob: f.slice(0, f.size, f.type || (isVideo ? 'video/webm' : 'audio/wav')), isVideo });
+      const mm = Math.floor(secs / 60), ss = Math.round(secs % 60);
+      const track = { id: 'tr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: trackName, dur: mm + ':' + String(ss).padStart(2, '0'), date: fmtDate(new Date(f.lastModified || Date.now())), note: '', audioId: id, isVideo, fileExt: ext, typeTags: [] };
+      let song = songs.find(s => s.title.toLowerCase() === songTitle.toLowerCase());
+      if (song) song.tracks.push(track);
+      else songs.unshift({ id: 'song_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), title: songTitle, songNote: '', projectTags: [], categoryTags: [], tracks: [track], created: new Date().toISOString() });
+      n++;
+    }
+    await dbPut('settings', { key: 'onboarded', value: '1' });
+    await saveSongs();
+  } catch (e) {
+    console.error(e); alert('Import stopped: ' + (e && e.message ? e.message : e) + '\n\nWhat was imported so far is kept.'); renderAll(); return;
+  }
+  renderAll();
+  alert('Imported ' + n + ' track' + (n !== 1 ? 's' : '') + '.' + (bad ? '\n\n' + bad + ' could not be read as audio and may not play.' : '') + '\n\nTip: open a song and use "edit" to add its project, category and type tags.');
+}
 
-  const dateStr = new Date().toISOString().slice(0, 10);
-  const fileName = `soundbook_${dateStr}.zip`;
-
-  // Strategy 1: share as file (works on Android Chrome with zip)
-  const zipFile = new File([zipBlob], fileName, { type: 'application/zip' });
-  if (navigator.share) {
-    try {
-      if (navigator.canShare && navigator.canShare({ files: [zipFile] })) {
-        await navigator.share({ title: 'Soundbook Export', files: [zipFile] });
-        return;
+async function restoreFromFiles(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  closeSettings();
+  let lib = null;
+  for (const f of files) {
+    if (f.size > 20 * 1048576 || !/\.(txt|json)$/i.test(f.name)) continue;
+    try { const j = JSON.parse(await f.text()); if (j && j.format === 'soundbook-library') { lib = j; break; } } catch (e) {}
+  }
+  if (!lib) { alert('Could not find soundbook-library.txt in the files you picked.\n\nPick the library file and all the audio/video files from the backup together.'); return; }
+  const byName = new Map(files.map(f => [f.name, f]));
+  const incoming = (lib.songs || []);
+  if (!confirm('Add ' + incoming.length + ' song' + (incoming.length !== 1 ? 's' : '') + ' from this backup to your library?\n\nNothing you have now will be changed.')) return;
+  toast('Restoring…');
+  let addedTracks = 0, missing = 0;
+  try {
+    for (const bs of incoming) {
+      const tracks = [];
+      for (const t of (bs.tracks || [])) {
+        const nt = { ...t };
+        if (t.audioId) {
+          const f = byName.get((lib.files || {})[t.audioId]);
+          if (!f) { missing++; continue; }
+          let newId = t.audioId;
+          if (await dbGet('audio', newId)) newId = (t.isVideo ? 'vid_' : 'audio_') + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          await dbPut('audio', { id: newId, blob: f.slice(0, f.size, f.type), isVideo: !!t.isVideo });
+          nt.audioId = newId;
+        }
+        nt.id = 'tr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        tracks.push(nt); addedTracks++;
       }
-    } catch(e) {
-      if (e.name === 'AbortError') return;
-      // fall through to strategy 2
+      if (!tracks.length && (bs.tracks || []).length) continue;
+      const existing = songs.find(s => s.id === bs.id);
+      if (existing) existing.tracks.push(...tracks);
+      else songs.push({ ...bs, tracks, id: songs.some(s => s.id === bs.id) ? 'song_' + Date.now() + Math.random().toString(36).slice(2, 5) : bs.id });
     }
+    const union = (a, b) => { for (const v of (b || [])) if (!a.some(x => x.toLowerCase() === String(v).toLowerCase())) a.push(v); };
+    union(projectTags, lib.projectTags); union(categoryTags, lib.categoryTags); union(typeTags, lib.typeTags);
+    await dbPut('settings', { key: 'onboarded', value: '1' });
+    await saveSongs();
+  } catch (e) {
+    console.error(e);
+    alert('Restore stopped: ' + (e && e.message ? e.message : e) + '\n\nWhat was restored so far is kept. Your phone may be low on space.');
+    renderAll(); return;
   }
-
-  // Strategy 2: share as URL pointing to a blob (no file, just a link — works in more contexts)
-  const blobUrl = URL.createObjectURL(zipBlob);
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'Soundbook Export', url: blobUrl });
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
-      return;
-    } catch(e) {
-      URL.revokeObjectURL(blobUrl);
-      if (e.name === 'AbortError') return;
-      // fall through
-    }
-  }
-
-  // Strategy 3: last resort — open the zip directly so the browser prompts what to do with it
-  window.open(blobUrl, '_blank');
-  toast('Tap to share or save the zip');
-  setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+  renderAll();
+  alert('Restored ' + addedTracks + ' track' + (addedTracks !== 1 ? 's' : '') + (missing ? '.\n\n' + missing + ' track' + (missing !== 1 ? 's were' : ' was') + ' skipped because its audio file was not among the files you picked.' : '.'));
 }
 
 // ── Edit track ──
@@ -1896,9 +2155,20 @@ async function deleteSong(songId) {
 }
 
 // ── Render ──
+function renderBackupNote() {
+  const el = document.getElementById('backup-note'); if (!el) return;
+  if (!songs.length) { el.style.display = 'none'; return; }
+  const days = lastBackup ? Math.floor((Date.now() - new Date(lastBackup).getTime()) / 86400000) : null;
+  el.className = (days === null || days >= 7) ? 'warn' : '';
+  el.textContent = days === null ? 'Not backed up yet. Tap to back up your recordings.'
+    : days >= 7 ? 'Last backup ' + days + ' days ago. Tap to back up.'
+    : 'Last backup: ' + (days === 0 ? 'today' : days + ' day' + (days > 1 ? 's' : '') + ' ago');
+  el.style.display = 'block';
+}
 function renderAll(query = '') {
   renderFilterPills();
   renderSongs(query);
+  renderBackupNote();
 }
 
 function renderFilterPills() {
@@ -2552,6 +2822,7 @@ async function applyTrackTrim(replace) {
     cancelTrim();
     renderAll();
     toast(replace ? 'Trimmed ✓' : 'Trimmed copy added ✓');
+    keepPhoneCopy(outBlob, replace ? track : { id: 't' + Date.now(), name: track.name + ' (trimmed)' }, false);
   } catch (e) {
     console.error(e);
     setTrimBusy('');
@@ -2761,31 +3032,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 async function wipeAllData() {
-  if (!confirm('Delete ALL songs, tracks, and recordings? This cannot be undone.\n\nMake sure you have exported first.')) return;
-  // Delete all audio blobs
+  const n = songs.reduce((k, s) => k + s.tracks.length, 0);
+  const days = lastBackup ? Math.floor((Date.now() - new Date(lastBackup).getTime()) / 86400000) : null;
+  const bk = days === null ? 'You have NEVER backed up.' : 'Your last backup was ' + (days === 0 ? 'today' : days + ' day(s) ago') + '.';
+  if (!confirm('STOP. This permanently deletes ALL ' + songs.length + ' songs and ' + n + ' tracks, including every recording stored in the app.\n\n' + bk + '\n\nTap OK only if you are sure.')) return;
+  const word = prompt('To confirm, type DELETE in capital letters:');
+  if (word !== 'DELETE') { toast('Cancelled. Nothing was deleted.'); return; }
   const allAudio = await dbGetAll('audio');
   for (const a of allAudio) await dbDelete('audio', a.id);
-  // Reset songs and settings
   songs = [];
-  projectTags  = ['Blur-Grass','Red Skies','Fine Ground','Other'];
-  categoryTags = ['Composition','Band Song','Practice Idea'];
-  typeTags     = ['Melody','Break','Demo','Rhythm'];
-  await saveSongs();
+  await saveSongs();   // your project / category / type lists are kept
   renderAll();
-  toast('All data wiped ✓');
+  toast('All data deleted');
 }
 
 
-if ('serviceWorker' in navigator) {
-  const swCode = `
-    self.addEventListener('install', e => self.skipWaiting());
-    self.addEventListener('activate', e => e.waitUntil(clients.claim()));
-    self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response(''))));
-  `;
-  const swBlob = new Blob([swCode], { type: 'application/javascript' });
-  const swUrl = URL.createObjectURL(swBlob);
-  navigator.serviceWorker.register(swUrl, { scope: '/' }).catch(() => {});
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+let installPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; const b = document.getElementById('installRow'); if (b) b.style.display = 'flex'; });
+window.addEventListener('appinstalled', () => { installPrompt = null; const b = document.getElementById('installRow'); if (b) b.style.display = 'none'; });
 
 // ── Init ──
 async function init() {
@@ -2804,6 +3071,7 @@ async function init() {
     alert('Soundbook could not open its storage: ' + (err && err.message ? err.message : err));
   }
   renderAll();
+  if (!hadStoredSetup && !songs.length) openSetup();
   // Warn when the phone is nearly full
   try {
     if (navigator.storage && navigator.storage.estimate) {
