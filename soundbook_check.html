@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soundbook storage check</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:20px}h1{font-size:20px}pre{background:#1c1c1e;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:14px}.n{color:#9a9a9f;font-size:13px}</style></head>
+<body>
+<h1>Soundbook storage check</h1>
+<p class="n">Read-only. This page only looks at what is stored on this address. It cannot change or delete anything.</p>
+<pre id="out">Checking…</pre>
+<script>
+const out = document.getElementById('out'); let log = [];
+const say = s => { log.push(s); out.textContent = log.join('\n'); };
+const mb = b => (b / 1048576).toFixed(1) + ' MB';
+(async () => {
+  say('Address: ' + location.origin);
+  try {
+    const e = await navigator.storage.estimate();
+    say('Total stored on this address: ' + mb(e.usage || 0) + ' of ' + mb(e.quota || 0) + ' allowed');
+    say('Protected from automatic clearing: ' + (navigator.storage.persisted ? await navigator.storage.persisted() : 'unknown'));
+  } catch (err) { say('Could not read total storage: ' + err.message); }
+  let dbs = [];
+  try { dbs = await indexedDB.databases(); say('Databases here: ' + (dbs.map(d => d.name + ' (v' + d.version + ')').join(', ') || 'none')); }
+  catch (err) { say('Could not list databases: ' + err.message); }
+  if (!dbs.some(d => d.name === 'soundbook')) { say('\nNo Soundbook database exists on this address.'); return; }
+  const db = await new Promise((res, rej) => { const r = indexedDB.open('soundbook'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const get = (store, key) => new Promise(res => { const r = db.transaction(store).objectStore(store).get(key); r.onsuccess = () => res(r.result); r.onerror = () => res(null); });
+  const all = store => new Promise(res => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => res(r.result); r.onerror = () => res([]); });
+  const songsRec = await get('settings', 'songs');
+  let songs = []; try { songs = songsRec ? JSON.parse(songsRec.value) : []; } catch (e) {}
+  const tracks = songs.reduce((n, s) => n + (s.tracks || []).length, 0);
+  say('\nSongs listed: ' + songs.length + '   Tracks listed: ' + tracks);
+  for (const k of ['projectTags', 'categoryTags', 'typeTags']) { const r = await get('settings', k); say(k + ': ' + (r ? r.value : '(none)')); }
+  const audio = await all('audio'); let bytes = 0; audio.forEach(a => bytes += (a.blob && a.blob.size) || 0);
+  say('\nRecordings stored: ' + audio.length + ' (' + mb(bytes) + ')');
+  if (songs.length) say('\nSongs: ' + songs.slice(0, 40).map(s => s.title).join(' · '));
+  db.close();
+})().catch(e => say('Error: ' + e.message));
+</script></body></html>
